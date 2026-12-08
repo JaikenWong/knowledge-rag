@@ -1,0 +1,26 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+rag:
+  embedding:
+    base-url: ${RAG_EMBEDDING_BASE_URL:https://api.openai.com/v1}
+    api-key: ${RAG_API_KEY:}
+    model: ${RAG_EMBEDDING_MODEL:text-embedding-3-small}
+  chat:
+    # 未单独配置时，对话接口与向量接口共用 base-url 和 api-key。
+    base-url: ${RAG_CHAT_BASE_URL:${RAG_EMBEDDING_BASE_URL:https://api.openai.com/v1}}
+    api-key: ${RAG_CHAT_API_KEY:${RAG_API_KEY:}}
+    model: ${RAG_CHAT_MODEL:gpt-4o-mini}
+  chunk:
+    max-chars: ${RAG_CHUNK_MAX_CHARS:800}
+    overlap-chars: ${RAG_CHUNK_OVERLAP_CHARS:100}
+  retrieve:
+    top-k: ${RAG_TOP_K:4}
+  store:
+    path: ${RAG_STORE_PATH:data/vector-store.json}
