@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>knowledge-rag</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="hero reveal">
+      <p class="brand">knowledge-rag</p>
+      <p class="tagline">把文档变成可引用的回答</p>
+    </header>
+
+    <section class="workspace reveal" style="--delay: 80ms">
+      <aside class="panel library" aria-labelledby="library-title">
+        <div class="panel-head">
+          <h2 id="library-title">知识库</h2>
+          <p>上传 Markdown 或纯文本，再入库检索。</p>
+        </div>
+
+        <form id="upload-form" class="upload-box" enctype="multipart/form-data">
+          <label class="file-pick" for="file-input">
+            <span id="file-label">选择 .md / .txt 文件</span>
+            <input id="file-input" name="file" type="file" accept=".md,.markdown,.txt,.text,text/markdown,text/plain" required>
+          </label>
+          <div class="upload-actions">
+            <input id="title-input" name="title" type="text" placeholder="可选标题" autocomplete="off">
+            <button type="submit" id="upload-btn">上传入库</button>
+          </div>
+          <p id="upload-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="list-head">
+          <span>已入库文档</span>
+          <button type="button" id="refresh-btn" class="ghost">刷新</button>
+        </div>
+        <ul id="doc-list" class="doc-list" aria-live="polite"></ul>
+        <p id="list-empty" class="empty muted">还没有文档。可先上传 <code>samples/rag-intro.md</code>。</p>
+      </aside>
+
+      <section class="panel ask" aria-labelledby="ask-title">
+        <div class="panel-head">
+          <h2 id="ask-title">提问</h2>
+          <p>只根据检索到的分块回答，并附上来源。</p>
+        </div>
+
+        <form id="ask-form" class="ask-box">
+          <label class="sr-only" for="question-input">问题</label>
+          <textarea id="question-input" rows="4" placeholder="例如：默认分块上限是多少？" required></textarea>
+          <div class="ask-actions">
+            <button type="submit" id="ask-btn">提问</button>
+            <p id="ask-status" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div id="answer-area" class="answer-area" hidden>
+          <h3>回答</h3>
+          <div id="answer-text" class="answer-text"></div>
+          <h3>引用来源</h3>
+          <ol id="citation-list" class="citation-list"></ol>
+        </div>
+        <p id="ask-hint" class="empty muted">库为空时请先上传文档；有文档后在这里提问。</p>
+      </section>
+    </section>
+  </main>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
