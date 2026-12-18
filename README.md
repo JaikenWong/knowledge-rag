@@ -97,13 +97,21 @@ mvn spring-boot:run
 
 也可以 `chmod +x scripts/smoke.sh && ./scripts/smoke.sh`，它就是跑一遍 `mvn test`。
 
-服务起来之后可以先看它是否在听：
+服务起来后，浏览器打开：
+
+```text
+http://localhost:8080/
+```
+
+左侧上传 `.md` / `.txt` 并管理文档，右侧提问看答案和引用来源。没有独立前端工程，页面就是 Spring Boot 托管的静态资源。
+
+也可以先用接口确认服务在听：
 
 ```bash
 curl -s http://localhost:8080/api/health
 ```
 
-然后：
+命令行流程（和页面走同一套 API）：
 
 ```bash
 # 1. 入库。同一个 filename 再传一次会替换旧分块，文档 id 保持不变。
@@ -196,4 +204,4 @@ docker run --rm -p 8080:8080 \
 
 Minimal RAG for learning, not a platform. Offline: upload Markdown or text, clean, chunk by heading and paragraph, embed through any OpenAI-compatible `/embeddings` endpoint, store vectors in a local JSON file. Online: `POST /api/retrieve` returns chunks, scores, and sources only; `POST /api/ask` calls `/chat/completions` with a prompt that must answer only from that context and say it does not know when the context is insufficient.
 
-Configure `RAG_API_KEY`, `RAG_EMBEDDING_BASE_URL`, `RAG_EMBEDDING_MODEL`, and `RAG_CHAT_MODEL` (see `.env.example`). Run `mvn test`, then `mvn spring-boot:run`, ingest `samples/rag-intro.md`, and call `/ask`. Re-ingesting the same filename replaces that document's chunks. Swap the store later by implementing `VectorStore` and changing the bean in `RagConfig`.
+Configure `RAG_API_KEY`, `RAG_EMBEDDING_BASE_URL`, `RAG_EMBEDDING_MODEL`, and `RAG_CHAT_MODEL` (see `.env.example`). Run `mvn test`, then `mvn spring-boot:run`, open `http://localhost:8080/` for the ingest + ask page, or hit `/ask` with curl. Re-ingesting the same filename replaces that document's chunks. Swap the store later by implementing `VectorStore` and changing the bean in `RagConfig`.
